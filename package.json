@@ -1,0 +1,27 @@
+{
+  "name": "untitled",
+  "version": "1.0.0",
+  "description": "lab",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "task1": "variables.ts",
+    "task2": "functions.ts",
+    "task3": "icecream.ts"
+  },
+  "keywords": [],
+  "author": "mysire1",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "typescript": "^5.9.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mysire1/frontend-labs-sem1-.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mysire1/frontend-labs-sem1-/issues"
+  },
+  "homepage": "https://github.com/Mysire1/frontend-labs-sem1-#readme"
+}
