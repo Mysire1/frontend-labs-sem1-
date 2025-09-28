@@ -5,9 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "task1": "variables.ts",
-    "task2": "functions.ts",
-    "task3": "icecream.ts"
+    "task1": "lab1/variables.ts",
+    "task2": "lab1/functions.ts",
+    "task3": "lab1/icecream.ts"
   },
   "keywords": [],
   "author": "mysire1",
