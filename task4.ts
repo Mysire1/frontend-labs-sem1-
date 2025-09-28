@@ -9,6 +9,8 @@ abstract class Employee implements Payable {
         this.salary=salary;
     }
 
+    abstract getAnnualBonus(): number;
+
     pay(): void {
         console.log(`${this.name} з ${this.salary} на місяць`);
     }
