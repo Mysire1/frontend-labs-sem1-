@@ -2,7 +2,7 @@ export interface IIdentifiable {
     id: number;
 }
 
-export interface IBook {
+export interface IBook extends IIdentifiable {
     title: string;
     author: string;
     year: number;
