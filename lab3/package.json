@@ -5,7 +5,10 @@
   "main": "webpack.config.js",
   "scripts": {
     "build": "webpack",
-    "start": "webpack serve --open"
+    "start": "webpack serve --open",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "lint": "eslint \"src/**/*.ts\" --fix",
+    "test": "mocha --require ts-node/register 'test/**/*.ts'"
   },
   "repository": {
     "type": "git",
@@ -14,6 +17,7 @@
   "private": true,
   "devDependencies": {
     "@types/bootstrap": "^5.2.10",
+    "prettier": "^3.6.2",
     "ts-loader": "^9.5.1",
     "typescript": "^5.5.4",
     "webpack": "^5.102.1",
