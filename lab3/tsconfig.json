@@ -6,10 +6,12 @@
     "strict": true,
     "esModuleInterop": true,
     "outDir": "./dist",
+    "moduleResolution": "node",
     "sourceMap": true
   },
   "include": [
-    "src"
+    "src/**/*",
+    "test/**/*"
   ],
   "exclude": [
     "node_modules"
