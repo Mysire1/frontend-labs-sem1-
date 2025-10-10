@@ -1,5 +1,5 @@
-import {Book, User, IBook, IUser} from './models';
-import {Library} from './library';
+import { Book, User, IBook, IUser } from './models';
+import { Library } from './library';
 
 export class LibraryService {
     private bookLibrary = new Library<IBook>();
@@ -39,7 +39,10 @@ export class LibraryService {
         this.userLibrary.load(users);
     }
 
-    borrowBook(bookId: number, userId: number): { success: boolean; message: string } {
+    borrowBook(
+        bookId: number,
+        userId: number
+    ): { success: boolean; message: string } {
         const book = this.findBook(bookId);
         const user = this.findUser(userId);
 
@@ -48,22 +51,34 @@ export class LibraryService {
         }
 
         if (!user) {
-            return { success: false, message: `User with ID ${userId} not found.` };
+            return {
+                success: false,
+                message: `User with ID ${userId} not found.`,
+            };
         }
 
         if (!book.isAvailable) {
-            return { success: false, message: 'This book is already borrowed.' };
+            return {
+                success: false,
+                message: 'This book is already borrowed.',
+            };
         }
 
         if (user.borrowedBooks.length >= 3) {
-            return { success: false, message: 'User cannot borrow more than 3 books.' };
+            return {
+                success: false,
+                message: 'User cannot borrow more than 3 books.',
+            };
         }
 
         book.isAvailable = false;
         book.borrowedByUserId = userId;
         user.borrowedBooks.push(bookId);
 
-        return { success: true, message: `Book "${book.title}" successfully borrowed by ${user.name}.` };
+        return {
+            success: true,
+            message: `Book "${book.title}" successfully borrowed by ${user.name}.`,
+        };
     }
 
     returnBook(bookId: number): { success: boolean; message: string } {
@@ -80,12 +95,17 @@ export class LibraryService {
         const user = this.findUser(book.borrowedByUserId);
 
         if (user) {
-            user.borrowedBooks = user.borrowedBooks.filter(id => id !== bookId);
+            user.borrowedBooks = user.borrowedBooks.filter(
+                (id) => id !== bookId
+            );
         }
 
         book.isAvailable = true;
         delete book.borrowedByUserId;
 
-        return { success: true, message: `Book "${book.title}" has been successfully returned.` };
+        return {
+            success: true,
+            message: `Book "${book.title}" has been successfully returned.`,
+        };
     }
 }

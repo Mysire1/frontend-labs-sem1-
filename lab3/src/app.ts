@@ -1,9 +1,9 @@
 // import all modules here
-import {Book, User, IBook, IUser} from './models';
-import {LibraryService} from './services';
-import {Validation} from "./validation";
-import {Storage} from "./storage";
-import {Modal} from './modal';
+import { Book, User, IBook, IUser } from './models';
+import { LibraryService } from './services';
+import { Validation } from './validation';
+import { Storage } from './storage';
+import { Modal } from './modal';
 
 // etc.
 
@@ -18,8 +18,12 @@ class App {
     constructor() {
         this.bookListEl = document.getElementById('book-list')!;
         this.userListEl = document.getElementById('user-list')!;
-        this.addBookForm = document.getElementById('add-book-form') as HTMLFormElement;
-        this.addUserForm = document.getElementById('add-user-form') as HTMLFormElement;
+        this.addBookForm = document.getElementById(
+            'add-book-form'
+        ) as HTMLFormElement;
+        this.addUserForm = document.getElementById(
+            'add-user-form'
+        ) as HTMLFormElement;
 
         Modal.init('modal-container');
 
@@ -29,24 +33,51 @@ class App {
     }
 
     private configureEventListeners(): void {
-        this.addBookForm.addEventListener('submit', this.handleAddBook.bind(this));
-        this.addUserForm.addEventListener('submit', this.handleAddUser.bind(this));
+        this.addBookForm.addEventListener(
+            'submit',
+            this.handleAddBook.bind(this)
+        );
+        this.addUserForm.addEventListener(
+            'submit',
+            this.handleAddUser.bind(this)
+        );
 
-        this.bookListEl.addEventListener('click', this.handleBookAction.bind(this));
+        this.bookListEl.addEventListener(
+            'click',
+            this.handleBookAction.bind(this)
+        );
     }
 
     private handleAddBook(event: SubmitEvent): void {
         event.preventDefault();
-        const titleInput = document.getElementById('book-title') as HTMLInputElement;
-        const authorInput = document.getElementById('book-author') as HTMLInputElement;
-        const yearInput = document.getElementById('book-year') as HTMLInputElement;
+        const titleInput = document.getElementById(
+            'book-title'
+        ) as HTMLInputElement;
+        const authorInput = document.getElementById(
+            'book-author'
+        ) as HTMLInputElement;
+        const yearInput = document.getElementById(
+            'book-year'
+        ) as HTMLInputElement;
 
-        if (!Validation.isNotEmpty(titleInput.value) || !Validation.isNotEmpty(authorInput.value) || !Validation.isValidYear(yearInput.value)) {
-            Modal.alert('Помилка валідації', 'Будь ласка, заповніть усі поля коректно. Рік має бути у форматі чотирьох цифр.');
+        if (
+            !Validation.isNotEmpty(titleInput.value) ||
+            !Validation.isNotEmpty(authorInput.value) ||
+            !Validation.isValidYear(yearInput.value)
+        ) {
+            Modal.alert(
+                'Помилка валідації',
+                'Будь ласка, заповніть усі поля коректно. Рік має бути у форматі чотирьох цифр.'
+            );
             return;
         }
 
-        const newBook = new Book(Date.now(), titleInput.value, authorInput.value, parseInt(yearInput.value, 10));
+        const newBook = new Book(
+            Date.now(),
+            titleInput.value,
+            authorInput.value,
+            parseInt(yearInput.value, 10)
+        );
         this.libraryService.addBook(newBook);
 
         this.saveAndRender();
@@ -55,11 +86,21 @@ class App {
 
     private handleAddUser(event: SubmitEvent): void {
         event.preventDefault();
-        const nameInput = document.getElementById('user-name') as HTMLInputElement;
-        const emailInput = document.getElementById('user-email') as HTMLInputElement;
+        const nameInput = document.getElementById(
+            'user-name'
+        ) as HTMLInputElement;
+        const emailInput = document.getElementById(
+            'user-email'
+        ) as HTMLInputElement;
 
-        if (!Validation.isNotEmpty(nameInput.value) || !Validation.isNotEmpty(emailInput.value)) {
-            Modal.alert('Помилка валідації', 'Ім\'я та Email є обов\'язковими полями.');
+        if (
+            !Validation.isNotEmpty(nameInput.value) ||
+            !Validation.isNotEmpty(emailInput.value)
+        ) {
+            Modal.alert(
+                'Помилка валідації',
+                "Ім'я та Email є обов'язковими полями."
+            );
             return;
         }
 
@@ -105,15 +146,20 @@ class App {
     private renderBooks(): void {
         this.bookListEl.innerHTML = '';
         const books = this.libraryService.getAllBooks();
-        books.forEach(book => {
-            const user = book.borrowedByUserId ? this.libraryService.findUser(book.borrowedByUserId) : null;
-            const statusBadge = user ? `<span class="badge bg-secondary ms-2">Позичено: ${user.name}</span>` : '';
+        books.forEach((book) => {
+            const user = book.borrowedByUserId
+                ? this.libraryService.findUser(book.borrowedByUserId)
+                : null;
+            const statusBadge = user
+                ? `<span class="badge bg-secondary ms-2">Позичено: ${user.name}</span>`
+                : '';
             const buttonHtml = book.isAvailable
                 ? `<button class="btn btn-primary btn-sm" data-action="borrow" data-id="${book.id}">Позичити</button>`
                 : `<button class="btn btn-warning btn-sm" data-action="return" data-id="${book.id}">Повернути</button>`;
 
             const li = document.createElement('li');
-            li.className = 'list-group-item d-flex justify-content-between align-items-center';
+            li.className =
+                'list-group-item d-flex justify-content-between align-items-center';
             li.innerHTML = `
                 <div>
                     ${book.title} - ${book.author} (${book.year})
@@ -128,7 +174,7 @@ class App {
     private renderUsers(): void {
         this.userListEl.innerHTML = '';
         const users = this.libraryService.getAllUsers();
-        users.forEach(user => {
+        users.forEach((user) => {
             const li = document.createElement('li');
             li.className = 'list-group-item';
             li.textContent = `${user.id} — ${user.name} (${user.email}) | Книг на руках: ${user.borrowedBooks.length}`;
@@ -147,10 +193,14 @@ class App {
         const users = Storage.get<IUser[]>('users');
 
         if (books) {
-            this.libraryService.loadBooks(books.map(b => Object.assign(new Book(0, '', '', 0), b)));
+            this.libraryService.loadBooks(
+                books.map((b) => Object.assign(new Book(0, '', '', 0), b))
+            );
         }
         if (users) {
-            this.libraryService.loadUsers(users.map(u => Object.assign(new User(0, '', ''), u)));
+            this.libraryService.loadUsers(
+                users.map((u) => Object.assign(new User(0, '', ''), u))
+            );
         }
     }
 }

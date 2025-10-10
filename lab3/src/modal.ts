@@ -1,4 +1,4 @@
-import {Validation} from "./validation";
+import { Validation } from './validation';
 import { Modal as BootstrapModal } from 'bootstrap';
 
 export class Modal {
@@ -30,7 +30,9 @@ export class Modal {
                 </div>`;
 
             const modalElement = document.getElementById('user-prompt-modal')!;
-            const inputElement = document.getElementById('modal-input-id') as HTMLInputElement;
+            const inputElement = document.getElementById(
+                'modal-input-id'
+            ) as HTMLInputElement;
             const confirmBtn = document.getElementById('modal-confirm-btn')!;
 
             const bootstrapModal = new BootstrapModal(modalElement);

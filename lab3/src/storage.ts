@@ -4,7 +4,10 @@ export class Storage {
             const serializedData = JSON.stringify(data);
             localStorage.setItem(key, serializedData);
         } catch (error) {
-            console.error(`Error saving data to LocalStorage for key "${key}":`, error);
+            console.error(
+                `Error saving data to LocalStorage for key "${key}":`,
+                error
+            );
         }
     }
 
@@ -16,7 +19,10 @@ export class Storage {
             }
             return JSON.parse(data) as T;
         } catch (error) {
-            console.error(`Error retrieving data from LocalStorage for key "${key}":`, error);
+            console.error(
+                `Error retrieving data from LocalStorage for key "${key}":`,
+                error
+            );
             return null;
         }
     }

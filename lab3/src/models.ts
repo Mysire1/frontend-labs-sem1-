@@ -22,7 +22,7 @@ export class Book implements IBook {
     ) {}
 }
 
-export interface IUser extends IIdentifiable{
+export interface IUser extends IIdentifiable {
     name: string;
     email: string;
     borrowedBooks: number[];

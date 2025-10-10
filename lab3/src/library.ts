@@ -9,12 +9,12 @@ export class Library<T extends IIdentifiable> {
 
     remove(id: number): boolean {
         const initialLength = this.items.length;
-        this.items = this.items.filter(item => item.id !== id);
+        this.items = this.items.filter((item) => item.id !== id);
         return this.items.length < initialLength;
     }
 
     find(id: number): T | undefined {
-        return this.items.find(item => item.id === id);
+        return this.items.find((item) => item.id === id);
     }
 
     getAll(): T[] {

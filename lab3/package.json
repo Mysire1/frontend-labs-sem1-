@@ -8,7 +8,8 @@
     "start": "webpack serve --open",
     "format": "prettier --write \"src/**/*.ts\"",
     "lint": "eslint \"src/**/*.ts\" --fix",
-    "test": "mocha --require ts-node/register 'test/**/*.ts'"
+    "test": "mocha --require ts-node/register 'test/**/*.ts'",
+    "prepare": "husky"
   },
   "repository": {
     "type": "git",
@@ -17,6 +18,11 @@
   "private": true,
   "devDependencies": {
     "@types/bootstrap": "^5.2.10",
+    "@typescript-eslint/eslint-plugin": "^8.46.0",
+    "@typescript-eslint/parser": "^8.46.0",
+    "eslint": "^9.37.0",
+    "eslint-config-prettier": "^10.1.8",
+    "husky": "^9.1.7",
     "prettier": "^3.6.2",
     "ts-loader": "^9.5.1",
     "typescript": "^5.5.4",
