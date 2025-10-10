@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система управління бібліотекою</title>
+    <style>
+        body { background-color: #f8f9fa; }
+        .container { max-width: 960px; }
+        .card { margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+<div class="container py-5">
+    <h1 class="text-center mb-4">Система Управління Бібліотекою</h1>
+
+    <div id="notification-area"></div>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Додати Книгу</h5>
+            <form id="add-book-form">
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="book-title" placeholder="Назва книги" required>
+                </div>
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="book-author" placeholder="Автор" required>
+                </div>
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="book-year" placeholder="Рік видання" required>
+                </div>
+                <button type="submit" class="btn btn-success">Додати Книгу</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Додати Користувача</h5>
+            <form id="add-user-form">
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="user-name" placeholder="Ім'я" required>
+                </div>
+                <div class="mb-3">
+                    <input type="email" class="form-control" id="user-email" placeholder="Email" required>
+                </div>
+                <button type="submit" class="btn btn-success">Додати Користувача</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Список Книг</h5>
+            <ul class="list-group" id="book-list">
+            </ul>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">Список Користувачів</h5>
+            <ul class="list-group" id="user-list">
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div id="modal-container"></div>
+
+<script src="dist/bundle.js"></script>
+</body>
+</html>
