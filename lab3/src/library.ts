@@ -1,4 +1,4 @@
-import { IIdentifiable } from './models';
+import { IIdentifiable } from './models.ts';
 
 export class Library<T extends IIdentifiable> {
     private items: T[] = [];

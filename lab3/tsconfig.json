@@ -1,13 +1,21 @@
 {
   "compilerOptions": {
     "target": "es5",
-    "module": "es6",
+    "module": "CommonJS",
     "removeComments": true,
     "strict": true,
     "esModuleInterop": true,
     "outDir": "./dist",
     "moduleResolution": "node",
-    "sourceMap": true
+    "sourceMap": true,
+
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "ts-node": {
+    "compilerOptions": {
+      "module": "CommonJS"
+    }
   },
   "include": [
     "src/**/*",

@@ -1,6 +1,6 @@
 import { expect } from 'chai';
-import { Library } from '../src/library';
-import { Book, IBook } from '../src/models';
+import { Library } from '../src/library.ts';
+import { Book, IBook } from '../src/models.ts';
 
 describe('Library', () => {
     let library: Library<IBook>;
