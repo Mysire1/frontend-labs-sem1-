@@ -5,15 +5,16 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "task1": "variables.ts",
-    "task2": "functions.ts",
-    "task3": "icecream.ts"
+    "task1": "lab1/variables.ts",
+    "task2": "lab1/functions.ts",
+    "task3": "lab1/icecream.ts"
   },
   "keywords": [],
   "author": "mysire1",
   "license": "ISC",
   "devDependencies": {
     "@types/node": "^24.5.2",
+    "prettier": "^3.6.2",
     "typescript": "^5.9.2"
   },
   "repository": {

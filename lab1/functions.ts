@@ -3,4 +3,4 @@ function greetUser (name: string, age: number = 20): void {
 }
 
 greetUser("Kostya", 19);
-greetUser("Banan");
+greetUser("Oleksii");
