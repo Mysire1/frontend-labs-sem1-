@@ -12,13 +12,14 @@ const userData = ref({
 </script>
 
 <template>
-  <div class="user-card">
+  <div class="user-card" :class="{ 'adult': userData.age > 18, 'minor': userData.age <= 18 }">
     <h2>{{ userData.firstName }} {{ userData.lastName }}</h2>
     <p><strong>Посада:</strong> {{ userData.position }}</p>
-    <p><strong>Стать:</strong> {{ userData.gender }}</p>
+    <p v-if="userData.age > 18"><strong>Вік:</strong> {{ userData.age }}</p>
     <p><strong>Вік:</strong> {{ userData.age }}</p>
     <p><strong>Хобі:</strong></p>
     <ul>
+      <li v-for="hobby in userData.hobbies" :key="hobby">{{ hobby }}</li>
     </ul>
   </div>
 </template>
@@ -33,4 +34,13 @@ const userData = ref({
   text-align: center;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
+
+.user-card.adult {
+  background-color: #e0f7fa;
+}
+
+.user-card.minor {
+  background-color: #fff9c4;
+}
+
 </style>
