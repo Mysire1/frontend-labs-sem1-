@@ -1,15 +1,26 @@
 <script setup lang="ts">
-import UiInput from './ui/UiInput.vue';
-import { ref, watch } from 'vue';
+import { ref, watch } from 'vue'
+import UiInput from './ui/UiInput.vue'
 
-const search = ref('');
-const emit = defineEmits(['filter']);
+const searchQuery = ref('')
+const emit = defineEmits<{
+  (e: 'filter', query: string): void
+}>()
 
-watch(search, (val) => emit('filter', val));
+watch(searchQuery, (newVal) => {
+  emit('filter', newVal)
+})
 </script>
 
 <template>
   <div class="search-bar">
-    <UiInput v-model="search" placeholder="Пошук за ім'ям" />
+    <UiInput
+      v-model="searchQuery"
+      placeholder="Search by name"
+    />
   </div>
 </template>
+
+<style scoped>
+.search-bar { margin-bottom: 20px; }
+</style>
